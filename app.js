@@ -9,7 +9,6 @@ const equipments = [
 
 console.table(equipments);
 
-// ===== P2: สร้างการ์ดจากข้อมูล =====
 const grid = document.querySelector("#card-grid");
 
 function createCard(item) {
@@ -36,5 +35,16 @@ function render(list) {
     grid.replaceChildren(...cards);
 }
 
-// ===== เริ่มทำงาน (ส่วนนี้อยู่ท้ายไฟล์เสมอ) =====
-render(equipments);
+const searchInput = document.querySelector("#search");
+
+function applyFilters() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  const result = equipments.filter((item) =>
+    item.name.toLowerCase().includes(keyword)
+  );
+  render(result);
+}
+
+searchInput.addEventListener("input", applyFilters);
+
+applyFilters();
